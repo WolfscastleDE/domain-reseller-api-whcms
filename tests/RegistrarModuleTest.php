@@ -234,7 +234,7 @@ class RegistrarModuleTest extends TestCase
 
         domainresellerapi_RegisterDomain($this->params(['tld' => 'com', 'idprotection' => true]));
 
-        // Vautron TLDs: contact protection flag; OpenProvider TLDs: whois-privacy after registration
+        // Contact protection flag on the registrant; WHOIS privacy service after registration
         $this->assertTrue($this->client->requests[0]['body']['protection']);
         $this->assertArrayNotHasKey('whoisPrivacy', $this->request('POST', '/api/v1/domains/register')['body']);
         $this->assertSame(
@@ -486,7 +486,7 @@ class RegistrarModuleTest extends TestCase
 
     // ─── ID protection ───
 
-    public function testIdProtectToggleOpenprovider(): void
+    public function testIdProtectToggleWhoisPrivacyService(): void
     {
         $this->client->queueResponse($this->ok(['domain' => 'example.com', 'whoisPrivacy' => true]));
 
@@ -496,9 +496,9 @@ class RegistrarModuleTest extends TestCase
         $this->assertSame(['enabled' => true, 'acceptWppTerms' => true], $this->request('PUT', '/api/v1/domains/example.com/whois-privacy')['body']);
     }
 
-    public function testIdProtectToggleVautronUsesContactProtection(): void
+    public function testIdProtectToggleFallsBackToContactProtection(): void
     {
-        $this->client->queueResponse($this->err('WHOIS privacy is not available for this TLD. For Vautron TLDs use the contact-level WHOIS protection flag instead.', 400));
+        $this->client->queueResponse($this->err('WHOIS privacy is not available for this TLD. Use the contact-level WHOIS protection flag instead.', 400));
         $this->client->queueResponse($this->ok(['contacts' => ['owner' => 'OWNER-1']]));
         $this->client->queueResponse(['success' => true, 'message' => 'Contact updated successfully', 'httpCode' => 200]);
 

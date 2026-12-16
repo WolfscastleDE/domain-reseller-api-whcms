@@ -19,7 +19,7 @@ if (!user) {
   user = await db.query.users.findFirst({ where: eq(users.email, email) });
 }
 
-// TLDs the default seed lacks: .ai (2-year minimum term, priced per term like OpenProvider)
+// TLDs the default seed lacks: .ai (2-year minimum term, priced per term)
 // and .it (nic.it RegCode). Prices = public live prices of domain-reseller-api.de.
 const extraTlds = [
   { tld: "ai", registerPrice: "97.56", renewPrice: "97.56", transferPrice: "97.57", restorePrice: "329.26", minYears: 2, maxYears: 10, provider: "openprovider" },

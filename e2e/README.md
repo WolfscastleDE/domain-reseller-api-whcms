@@ -74,5 +74,5 @@ WHMCS client area.
 The backend sandbox has no registry, so some checks simulate the registry outcome in the
 backend's test database (transfer completed/failed, expiry/redemption). The sandbox always
 answers `GET /lock` with `supported: false` (WHMCS shows "Unknown") and lists no glue records.
-The backend's own hourly crons run too (e.g. the BDOM price sync replaces seed prices with the
+The backend's own hourly crons run too (e.g. the price sync replaces seed prices with the
 public price list).

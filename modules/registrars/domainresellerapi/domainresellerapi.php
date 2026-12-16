@@ -345,7 +345,7 @@ function domainresellerapi_createContact(ApiClient $client, array $payload): str
 }
 
 /**
- * Extra registrant fields: WHOIS protection (Vautron TLDs) and the nic.it RegCode
+ * Extra registrant fields: WHOIS protection (TLDs without a WHOIS privacy service) and the nic.it RegCode
  * (contact field pin, taken from the .it additional field "Tax ID").
  */
 function domainresellerapi_ownerExtra(array $params): array
@@ -608,7 +608,7 @@ function domainresellerapi_RegisterDomain(array $params): array
 
         domainresellerapi_disableApiAutoRenew($client, $params, $domain);
 
-        // WHOIS privacy of OpenProvider TLDs (persons only); Vautron TLDs use the
+        // WHOIS privacy service for supported TLDs (persons only); other TLDs use the
         // contact protection flag set on the registrant above.
         if (!empty($params['idprotection']) && $contacts['ownerType'] === 'person') {
             $privacy = $client->setWhoisPrivacy($domain, true, true);
@@ -887,13 +887,13 @@ function domainresellerapi_IDProtectToggle(array $params): array
         $domain = domainresellerapi_getDomain($params);
         $enable = !empty($params['protectenable']);
 
-        // OpenProvider TLDs: Whois Privacy Protection (owner must be a person)
+        // TLDs with WHOIS privacy service: Whois Privacy Protection (owner must be a person)
         $result = $client->setWhoisPrivacy($domain, $enable, $enable);
         if (!empty($result['success'])) {
             return ['success' => true];
         }
 
-        // Vautron TLDs: WHOIS protection flag of the registrant contact
+        // Other TLDs (HTTP 400 "contact-level"): WHOIS protection flag of the registrant contact
         if (($result['httpCode'] ?? 0) === 400 && stripos((string) ($result['error'] ?? ''), 'contact-level') !== false) {
             $info = $client->getDomain($domain);
             $owner = $info['data']['contacts']['owner'] ?? null;
