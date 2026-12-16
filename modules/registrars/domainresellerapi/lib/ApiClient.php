@@ -198,7 +198,7 @@ class ApiClient
     }
 
     /**
-     * PUT /domains/{domain}/whois-privacy (OpenProvider TLDs, owner of type person).
+     * PUT /domains/{domain}/whois-privacy (supported TLDs, owner of type person).
      */
     public function setWhoisPrivacy(string $domain, bool $enabled, bool $acceptTerms = false): array
     {

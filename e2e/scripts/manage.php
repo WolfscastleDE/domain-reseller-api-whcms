@@ -71,14 +71,14 @@ ok('.com: disable ID protection', ($r['result'] ?? '') === 'success', [$r, reque
 $p = paramsSince($mark, 'IDProtectToggle');
 ok('param protectenable passed (false)', $p !== null && array_key_exists('protectenable', $p) && !$p['protectenable'], $p['protectenable'] ?? '(missing)');
 $contactPatch = array_values(array_filter(requestsSince($mark), fn ($q) => $q['method'] === 'PATCH' && str_starts_with($q['endpoint'], '/api/v1/contacts/')))[0] ?? null;
-ok('Vautron TLD: contact protection flag cleared', ($contactPatch['body']['protection'] ?? null) === false && ($contactPatch['success'] ?? false), requestsSince($mark));
+ok('.com: contact protection flag cleared', ($contactPatch['body']['protection'] ?? null) === false && ($contactPatch['success'] ?? false), requestsSince($mark));
 $r = api('DomainToggleIdProtect', ['domainid' => $comId, 'idprotect' => true]);
 ok('.com: enable ID protection', ($r['result'] ?? '') === 'success', $r);
 $aiId = domainId($domains['ai']);
 $mark = logMark();
 $r = api('DomainToggleIdProtect', ['domainid' => $aiId, 'idprotect' => true]);
 $wpp = array_values(array_filter(requestsSince($mark), fn ($q) => str_ends_with($q['endpoint'], '/whois-privacy')))[0] ?? null;
-ok('.ai (OpenProvider): WHOIS privacy enabled via /whois-privacy', ($r['result'] ?? '') === 'success' && ($wpp['success'] ?? false), [$r, $wpp]);
+ok('.ai: WHOIS privacy enabled via /whois-privacy', ($r['result'] ?? '') === 'success' && ($wpp['success'] ?? false), [$r, $wpp]);
 
 section("Child nameservers / glue ($com)");
 $host = 'ns1.' . $com;

@@ -16,7 +16,7 @@ API documentation: <https://domain-reseller-api.de/dokumentation>
 | **Renewals** | Paid renewals via `POST /domains/{domain}/renew` for the WHMCS term; domains in the redemption period are restored. The API's own auto-renewal is disabled (WHMCS is the billing master) unless *Keep API Auto-Renew* is enabled |
 | **Nameservers** | Get/save nameservers, register/modify/delete child nameservers (glue records) |
 | **Transfer lock** | Lock/unlock where the TLD supports it |
-| **ID protection** | WHOIS privacy for OpenProvider TLDs (natural persons), otherwise the WHOIS protection flag of the registrant contact |
+| **ID protection** | WHOIS privacy for supported TLDs (natural persons), otherwise the WHOIS protection flag of the registrant contact |
 | **Auth codes** | Retrieve auth codes (`.de`/`.eu` from the registry, other TLDs from the stored code), reset (`.de`) |
 | **DNS** | DNS record management on the managed DNS (A, AAAA, CNAME, MX, TXT, SRV, …; WHMCS *URL* records become *Redirect*) |
 | **Sync** | Expiry date and status sync, transfer completion sync |
